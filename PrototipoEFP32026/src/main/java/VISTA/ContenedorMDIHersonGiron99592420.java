@@ -4,6 +4,21 @@
  */
 package VISTA;
 
+import java.awt.Dimension;
+import VISTA.crudcatalogos;
+import VISTA.frmlogin;
+import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.File;
+import java.sql.Connection;
+import java.util.HashMap;
+import java.util.Map;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.view.JasperViewer;
 /**
  *
  * @author giron
@@ -30,10 +45,12 @@ public class ContenedorMDIHersonGiron99592420 extends javax.swing.JFrame {
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         catalogos = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
+        crud = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
         jMenu4 = new javax.swing.JMenu();
+        verreportes = new javax.swing.JMenuItem();
         jMenu5 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
         jMenu6 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -46,8 +63,13 @@ public class ContenedorMDIHersonGiron99592420 extends javax.swing.JFrame {
 
         catalogos.setText("Catalogos");
 
-        jMenuItem1.setText("CRUD");
-        catalogos.add(jMenuItem1);
+        crud.setText("CRUD");
+        crud.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                crudActionPerformed(evt);
+            }
+        });
+        catalogos.add(crud);
 
         jMenuBar1.add(catalogos);
 
@@ -55,9 +77,27 @@ public class ContenedorMDIHersonGiron99592420 extends javax.swing.JFrame {
         jMenuBar1.add(jMenu3);
 
         jMenu4.setText("Informes");
+
+        verreportes.setText("Reportes");
+        verreportes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                verreportesActionPerformed(evt);
+            }
+        });
+        jMenu4.add(verreportes);
+
         jMenuBar1.add(jMenu4);
 
         jMenu5.setText("Ayuda");
+
+        jMenuItem3.setText("Verayudas");
+        jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem3ActionPerformed(evt);
+            }
+        });
+        jMenu5.add(jMenuItem3);
+
         jMenuBar1.add(jMenu5);
 
         jMenu6.setText("Seguridad");
@@ -83,6 +123,33 @@ public class ContenedorMDIHersonGiron99592420 extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    private Connection connection =null;
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        try {
+        // Buscamos el archivo en la raíz del proyecto
+        java.nio.file.Path rutaCompilada = java.nio.file.Path.of("ayudasExamen.chm");
+        
+        if (java.nio.file.Files.exists(rutaCompilada)) {
+            // "hh.exe" es el visor de Windows para archivos CHM
+            new ProcessBuilder("hh.exe", rutaCompilada.toAbsolutePath().toString()).start();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "No se encontró el archivo en:\n" + rutaCompilada.toAbsolutePath(), 
+                "Error de Ruta", javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
+    } catch (java.io.IOException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error al abrir ayuda: " + e.getMessage());
+    }
+
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void crudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_crudActionPerformed
+        
+    }//GEN-LAST:event_crudActionPerformed
+
+    private void verreportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_verreportesActionPerformed
+    
+    }//GEN-LAST:event_verreportesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -122,6 +189,7 @@ public class ContenedorMDIHersonGiron99592420 extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu catalogos;
+    private javax.swing.JMenuItem crud;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu3;
@@ -129,6 +197,7 @@ public class ContenedorMDIHersonGiron99592420 extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu5;
     private javax.swing.JMenu jMenu6;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JMenuItem verreportes;
     // End of variables declaration//GEN-END:variables
 }

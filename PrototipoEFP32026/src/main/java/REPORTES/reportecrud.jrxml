@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="51752b62-180d-479e-897f-5662e32abe3c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT * FROM `carreras`]]>
+	</queryString>
+	<field name="codigo_carrera" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nombre_carrera" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="codigo_facultad" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="estatus_carrera" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="12" y="10" width="100" height="20" uuid="30469fd9-0f17-4a6b-b894-b0073d7b4e49"/>
+				<text><![CDATA[ID CARRERA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="124" y="10" width="100" height="20" uuid="4dcbae05-a9e8-4613-8d9e-2dc5d84d8919"/>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="243" y="10" width="100" height="20" uuid="925cbad1-f778-4ab8-aa99-da936fc4f98e"/>
+				<text><![CDATA[ID FACULTAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="360" y="10" width="100" height="20" uuid="3cee9674-171a-43c7-9616-082de56925c8"/>
+				<text><![CDATA[ESTATUS]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="12" y="14" width="100" height="20" uuid="b305927e-da95-4800-a594-1b7d0048f9e5"/>
+				<textFieldExpression><![CDATA[$F{codigo_carrera}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="124" y="14" width="100" height="20" uuid="d601b3b7-0b00-426e-b786-a95c70e6e46d"/>
+				<textFieldExpression><![CDATA[$F{nombre_carrera}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="243" y="14" width="100" height="20" uuid="e05d3fff-b3b1-4a3e-8ae3-3ebea029ce9c"/>
+				<textFieldExpression><![CDATA[$F{codigo_facultad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="360" y="14" width="100" height="20" uuid="02d1fb76-bf91-4573-a09d-b7604080e919"/>
+				<textFieldExpression><![CDATA[$F{estatus_carrera}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
